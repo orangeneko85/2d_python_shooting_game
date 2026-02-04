@@ -69,76 +69,76 @@ All UI text automatically adjusts for readability. Your theme preference is save
 
 ## Requirements
 
-- macOS (本教程针对 macOS 用户)
-- 网络连接（用于下载依赖）
+- macOS (this tutorial is for macOS users)
+- Internet connection (to download dependencies)
 
-> Python 和 Pygame 会由 uv 自动安装，你不需要手动安装它们。
+> Python and Pygame will be automatically installed by uv. You don't need to install them manually.
 
-## Getting Started (macOS 超级小白教程)
+## Getting Started (macOS Beginner Guide)
 
-按照以下步骤，即使你从未使用过终端，也能成功运行游戏。
+Follow these steps to run the game, even if you've never used the terminal before.
 
-### 第一步：打开终端 (Terminal)
+### Step 1: Open Terminal
 
-1. 按下键盘上的 `Command (⌘) + 空格键`，会弹出 Spotlight 搜索框
-2. 输入 `Terminal` 或 `终端`
-3. 按回车键，终端窗口就会打开（一个黑色或白色的文字界面）
+1. Press `Command (⌘) + Space` on your keyboard to open Spotlight search
+2. Type `Terminal`
+3. Press Enter. A terminal window will open (a black or white text interface)
 
-### 第二步：安装 uv（Python 包管理工具）
+### Step 2: Install uv (Python Package Manager)
 
-在终端里复制粘贴以下命令，然后按回车：
+Copy and paste the following command into the terminal, then press Enter:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-等待安装完成后，**关闭终端窗口，然后重新打开一个新的终端**（这样 uv 命令才能生效）。
+After installation completes, **close the terminal window and open a new one** (this is required for the `uv` command to work).
 
-### 第三步：下载游戏代码
+### Step 3: Download the Game
 
-#### 方法 A：直接下载 ZIP（推荐小白使用）
+#### Option A: Download ZIP (Recommended for Beginners)
 
-1. 在 GitHub 页面点击绿色的 **Code** 按钮
-2. 选择 **Download ZIP**
-3. 下载完成后，双击 ZIP 文件解压
-4. 记住解压后的文件夹位置（比如在"下载"文件夹里）
+1. On the GitHub page, click the green **Code** button
+2. Select **Download ZIP**
+3. Once downloaded, double-click the ZIP file to extract it
+4. Remember where you extracted the folder (e.g., in your Downloads folder)
 
-#### 方法 B：使用 Git 命令（如果你有 Git）
+#### Option B: Use Git (If You Have Git Installed)
 
 ```bash
 git clone <repository-url>
 ```
 
-### 第四步：在终端里进入游戏文件夹
+### Step 4: Navigate to the Game Folder in Terminal
 
-假设你把游戏解压到了"下载"文件夹，在终端输入：
+If you extracted the game to your Downloads folder, type in the terminal:
 
 ```bash
 cd ~/Downloads/2d_python_shooting_game-main
 ```
 
-> **提示**：如果文件夹名字不同，请根据实际名字修改。你也可以输入 `cd ` （cd 后面有个空格），然后把文件夹直接拖进终端窗口，它会自动填入路径。
+> **Tip**: If the folder name is different, adjust accordingly. You can also type `cd ` (with a space after cd), then drag and drop the folder into the terminal window — it will automatically fill in the path.
 
-### 第五步：运行游戏
+### Step 5: Run the Game
 
-在终端输入以下命令并回车：
+Type the following command in the terminal and press Enter:
 
 ```bash
 uv run python main.py
 ```
 
-首次运行时，uv 会自动下载 Python 和 Pygame，可能需要等待几秒到几十秒。之后游戏窗口就会弹出。
+On the first run, uv will automatically download Python and Pygame. This may take a few seconds to a minute. After that, the game window will appear.
 
-### 常见问题
+### Troubleshooting
 
-**Q: 提示 "uv: command not found"**
+**Q: I see "uv: command not found"**
 
-A: 你可能没有重新打开终端。关闭当前终端窗口，重新打开一个新的，再试一次。
+A: You probably didn't reopen the terminal. Close the current terminal window, open a new one, and try again.
 
-**Q: 提示 "No such file or directory"**
+**Q: I see "No such file or directory"**
 
-A: 文件夹路径不对。确认你已经 `cd` 到了正确的游戏文件夹。可以用 `ls` 命令查看当前文件夹里有什么文件，应该能看到 `main.py`。
+A: The folder path is incorrect. Make sure you've `cd` into the correct game folder. You can use the `ls` command to see what files are in the current folder — you should see `main.py`.
 
-**Q: 游戏窗口没有弹出**
+**Q: The game window doesn't appear**
 
-A: 检查终端里有没有报错信息。如果有红色文字，可能是网络问题导致依赖没下载完。
+A: Check if there are any error messages in the terminal. If you see red text, it might be a network issue preventing dependencies from downloading.
