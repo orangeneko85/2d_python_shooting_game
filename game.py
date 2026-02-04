@@ -18,7 +18,7 @@ from constants import (
     SUPPLY_CHANCE_START, SUPPLY_CHANCE_MAX,
     NOTIFICATION_DURATION,
     start_button, settings_button, quit_button,
-    reset_score_button, reset_time_button, difficulty_button, settings_back_button,
+    reset_score_button, reset_time_button, theme_toggle_button, difficulty_button, settings_back_button,
     enemy_bullets_toggle, player_shield_toggle, diff_back_button,
     go_menu_button, go_quit_button,
     pause_continue_button, pause_restart_button, pause_menu_button,
@@ -29,6 +29,13 @@ from helpers import draw_button, draw_heart, draw_supply_pack
 
 def draw_game_scene():
     """Draw all in-game objects and HUD (shared by playing, countdown, paused)."""
+    global dark_mode
+    text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+    # Ammo text: bright yellow for dark mode, darker gold for light mode
+    ammo_color = (255, 255, 0) if dark_mode else (180, 140, 0)
+    # Shield outline: white for dark mode, dark gray for light mode
+    shield_outline = (255, 255, 255) if dark_mode else (80, 80, 80)
+
     # Player
     pygame.draw.rect(screen, (0, 255, 0), player)
     if shield > 0:
@@ -58,11 +65,11 @@ def draw_game_scene():
             draw_supply_pack(screen, cx, cy)
 
     # HUD
-    score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+    score_text = font.render(f"Score: {score}", True, text_color)
     screen.blit(score_text, (10, 10))
-    time_text = font.render(f"Time: {format_time(survive_frames)}", True, (255, 255, 255))
+    time_text = font.render(f"Time: {format_time(survive_frames)}", True, text_color)
     screen.blit(time_text, (200, 10))
-    ammo_text = font.render(f"Ammo: {ammo}/{AMMO_MAX}", True, (255, 255, 0))
+    ammo_text = font.render(f"Ammo: {ammo}/{AMMO_MAX}", True, ammo_color)
     screen.blit(ammo_text, (10, 45))
 
     for i in range(hp):
@@ -70,7 +77,7 @@ def draw_game_scene():
 
     for i in range(shield):
         pygame.draw.circle(screen, SHIELD_COLOR, (SCREEN_WIDTH - 30 - i * 25, 50), 10)
-        pygame.draw.circle(screen, (255, 255, 255), (SCREEN_WIDTH - 30 - i * 25, 50), 10, 1)
+        pygame.draw.circle(screen, shield_outline, (SCREEN_WIDTH - 30 - i * 25, 50), 10, 1)
 
     for notif in pickup_notifications:
         notif_text = small_font.render(notif["text"], True, notif["color"])
@@ -133,9 +140,9 @@ def run_game():
     global player, hp, shield, ammo, bullets, enemies, enemy_timer
     global game_frame, ammo_drops, supply_packs, pickup_notifications, score, survive_frames
     global enemy_bullets, enemy_burst_queues
-    global best_score, best_time, enemy_bullets_enabled, player_shield_enabled
+    global best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode
 
-    best_score, best_time, enemy_bullets_enabled, player_shield_enabled = load_save_data()
+    best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode = load_save_data()
 
     running = True
 
@@ -172,10 +179,13 @@ def run_game():
                 elif state == "settings":
                     if reset_score_button.collidepoint(event.pos):
                         best_score = 0
-                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled)
+                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
                     elif reset_time_button.collidepoint(event.pos):
                         best_time = 0
-                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled)
+                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
+                    elif theme_toggle_button.collidepoint(event.pos):
+                        dark_mode = not dark_mode
+                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
                     elif difficulty_button.collidepoint(event.pos):
                         state = "difficulty"
                     elif settings_back_button.collidepoint(event.pos):
@@ -183,10 +193,10 @@ def run_game():
                 elif state == "difficulty":
                     if enemy_bullets_toggle.collidepoint(event.pos):
                         enemy_bullets_enabled = not enemy_bullets_enabled
-                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled)
+                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
                     elif player_shield_toggle.collidepoint(event.pos):
                         player_shield_enabled = not player_shield_enabled
-                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled)
+                        save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
                     elif diff_back_button.collidepoint(event.pos):
                         state = "settings"
                 elif state == "game_over":
@@ -309,7 +319,7 @@ def run_game():
                                 best_score = score
                             if survive_frames > best_time:
                                 best_time = survive_frames
-                            save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled)
+                            save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
                             state = "game_over"
 
             # Bullet-enemy collision: remove both, add score, maybe drop ammo or supply
@@ -475,15 +485,18 @@ def run_game():
                                 best_score = score
                             if survive_frames > best_time:
                                 best_time = survive_frames
-                            save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled)
+                            save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode)
                             state = "game_over"
 
         # --- Step 3: Draw ---
-        screen.fill((0, 0, 0))
+        bg_color = (0, 0, 0) if dark_mode else (255, 255, 255)
+        screen.fill(bg_color)
 
         if state == "menu":
             # Title
-            title_text = title_font.render("2D Shooting Game", True, (255, 255, 255))
+            text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+            secondary_color = (200, 200, 200) if dark_mode else (100, 100, 100)
+            title_text = title_font.render("2D Shooting Game", True, text_color)
             title_rect = title_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 60))
             screen.blit(title_text, title_rect)
 
@@ -494,17 +507,18 @@ def run_game():
 
             # Best records below buttons
             best_y = quit_button.bottom + 30
-            bs_text = small_font.render(f"Best Score: {best_score}", True, (200, 200, 200))
+            bs_text = small_font.render(f"Best Score: {best_score}", True, secondary_color)
             bs_rect = bs_text.get_rect(center=(SCREEN_WIDTH // 2, best_y))
             screen.blit(bs_text, bs_rect)
-            bt_text = small_font.render(f"Best Time: {format_time(best_time)}", True, (200, 200, 200))
+            bt_text = small_font.render(f"Best Time: {format_time(best_time)}", True, secondary_color)
             bt_rect = bt_text.get_rect(center=(SCREEN_WIDTH // 2, best_y + 30))
             screen.blit(bt_text, bt_rect)
 
         elif state == "settings":
             # Title
-            settings_title = title_font.render("Settings", True, (255, 255, 255))
-            settings_title_rect = settings_title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 120))
+            text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+            settings_title = title_font.render("Settings", True, text_color)
+            settings_title_rect = settings_title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 150))
             screen.blit(settings_title, settings_title_rect)
 
             mouse_pos = pygame.mouse.get_pos()
@@ -513,12 +527,20 @@ def run_game():
             time_label = f"Reset Best Time ({format_time(best_time)})"
             draw_button(screen, reset_score_button, score_label, QUIT_BUTTON_COLOR, QUIT_BUTTON_HOVER_COLOR, mouse_pos, small_font)
             draw_button(screen, reset_time_button, time_label, QUIT_BUTTON_COLOR, QUIT_BUTTON_HOVER_COLOR, mouse_pos, small_font)
+            # Theme toggle
+            if dark_mode:
+                theme_label = "Theme: Dark Mode"
+                draw_button(screen, theme_toggle_button, theme_label, TOGGLE_OFF_COLOR, TOGGLE_OFF_HOVER, mouse_pos, small_font)
+            else:
+                theme_label = "Theme: Light Mode"
+                draw_button(screen, theme_toggle_button, theme_label, TOGGLE_ON_COLOR, TOGGLE_ON_HOVER, mouse_pos, small_font)
             draw_button(screen, difficulty_button, "Difficulty", NEUTRAL_BUTTON_COLOR, NEUTRAL_BUTTON_HOVER_COLOR, mouse_pos)
             draw_button(screen, settings_back_button, "BACK", NEUTRAL_BUTTON_COLOR, NEUTRAL_BUTTON_HOVER_COLOR, mouse_pos)
 
         elif state == "difficulty":
             # Title
-            diff_title = title_font.render("Difficulty", True, (255, 255, 255))
+            text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+            diff_title = title_font.render("Difficulty", True, text_color)
             diff_title_rect = diff_title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 100))
             screen.blit(diff_title, diff_title_rect)
 
@@ -548,7 +570,8 @@ def run_game():
             if shield > 0:
                 pygame.draw.rect(screen, SHIELD_COLOR, player, 3)
             seconds_left = countdown_timer // 60 + 1
-            cd_text = countdown_font.render(str(seconds_left), True, (255, 255, 255))
+            text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+            cd_text = countdown_font.render(str(seconds_left), True, text_color)
             cd_rect = cd_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
             screen.blit(cd_text, cd_rect)
 
@@ -577,27 +600,31 @@ def run_game():
         elif state == "resuming":
             draw_game_scene()
             seconds_left = countdown_timer // 60 + 1
-            cd_text = countdown_font.render(str(seconds_left), True, (255, 255, 255))
+            text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+            cd_text = countdown_font.render(str(seconds_left), True, text_color)
             cd_rect = cd_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
             screen.blit(cd_text, cd_rect)
 
         elif state == "game_over":
+            text_color = (255, 255, 255) if dark_mode else (0, 0, 0)
+            secondary_color = (200, 200, 200) if dark_mode else (100, 100, 100)
+
             text = game_over_font.render("GAME OVER", True, (255, 0, 0))
             text_rect = text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
             screen.blit(text, text_rect)
 
-            score_text = font.render(f"Final Score: {score}", True, (255, 255, 255))
+            score_text = font.render(f"Final Score: {score}", True, text_color)
             score_rect = score_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 50))
             screen.blit(score_text, score_rect)
 
-            time_text = font.render(f"Survived: {format_time(survive_frames)}", True, (255, 255, 255))
+            time_text = font.render(f"Survived: {format_time(survive_frames)}", True, text_color)
             time_rect = time_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 90))
             screen.blit(time_text, time_rect)
 
-            bs_text = small_font.render(f"Best Score: {best_score}", True, (200, 200, 200))
+            bs_text = small_font.render(f"Best Score: {best_score}", True, secondary_color)
             bs_rect = bs_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 140))
             screen.blit(bs_text, bs_rect)
-            bt_text = small_font.render(f"Best Time: {format_time(best_time)}", True, (200, 200, 200))
+            bt_text = small_font.render(f"Best Time: {format_time(best_time)}", True, secondary_color)
             bt_rect = bt_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 170))
             screen.blit(bt_text, bt_rect)
 

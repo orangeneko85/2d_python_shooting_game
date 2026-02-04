@@ -108,7 +108,7 @@ quit_button = pygame.Rect(
 SETTINGS_BTN_WIDTH = 260
 SETTINGS_BTN_HEIGHT = 50
 SETTINGS_BTN_GAP = 20
-settings_start_y = SCREEN_HEIGHT // 2 - 50
+settings_start_y = SCREEN_HEIGHT // 2 - 80
 reset_score_button = pygame.Rect(
     SCREEN_WIDTH // 2 - SETTINGS_BTN_WIDTH // 2,
     settings_start_y,
@@ -119,14 +119,19 @@ reset_time_button = pygame.Rect(
     settings_start_y + SETTINGS_BTN_HEIGHT + SETTINGS_BTN_GAP,
     SETTINGS_BTN_WIDTH, SETTINGS_BTN_HEIGHT,
 )
-difficulty_button = pygame.Rect(
+theme_toggle_button = pygame.Rect(
     SCREEN_WIDTH // 2 - SETTINGS_BTN_WIDTH // 2,
     settings_start_y + (SETTINGS_BTN_HEIGHT + SETTINGS_BTN_GAP) * 2,
     SETTINGS_BTN_WIDTH, SETTINGS_BTN_HEIGHT,
 )
-settings_back_button = pygame.Rect(
+difficulty_button = pygame.Rect(
     SCREEN_WIDTH // 2 - SETTINGS_BTN_WIDTH // 2,
     settings_start_y + (SETTINGS_BTN_HEIGHT + SETTINGS_BTN_GAP) * 3,
+    SETTINGS_BTN_WIDTH, SETTINGS_BTN_HEIGHT,
+)
+settings_back_button = pygame.Rect(
+    SCREEN_WIDTH // 2 - SETTINGS_BTN_WIDTH // 2,
+    settings_start_y + (SETTINGS_BTN_HEIGHT + SETTINGS_BTN_GAP) * 4,
     SETTINGS_BTN_WIDTH, SETTINGS_BTN_HEIGHT,
 )
 

@@ -15,12 +15,13 @@ def load_save_data():
                 data.get("best_time", 0),
                 data.get("enemy_bullets_enabled", False),
                 data.get("player_shield_enabled", True),
+                data.get("dark_mode", True),
             )
     except (FileNotFoundError, json.JSONDecodeError):
-        return 0, 0, False, True
+        return 0, 0, False, True, True
 
 
-def save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled):
+def save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_enabled, dark_mode=True):
     """Save best records and settings to file."""
     with open(SAVE_FILE, "w") as f:
         json.dump({
@@ -28,6 +29,7 @@ def save_save_data(best_score, best_time, enemy_bullets_enabled, player_shield_e
             "best_time": best_time,
             "enemy_bullets_enabled": enemy_bullets_enabled,
             "player_shield_enabled": player_shield_enabled,
+            "dark_mode": dark_mode,
         }, f)
 
 
