@@ -489,7 +489,7 @@ def run_game():
                             state = "game_over"
 
         # --- Step 3: Draw ---
-        bg_color = (0, 0, 0) if dark_mode else (255, 255, 255)
+        bg_color = (0, 0, 0) if dark_mode else (220, 220, 220)
         screen.fill(bg_color)
 
         if state == "menu":
