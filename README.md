@@ -56,7 +56,16 @@ Best score and best survival time are saved to `save_data.json` and displayed on
 - **Main Menu**: START, SETTINGS, QUIT
 - **Pause Menu** (ESC during gameplay): CONTINUE (3s countdown), RESTART, MENU
 - **Game Over**: Shows final score and survival time, MENU and QUIT buttons
-- **Settings**: Reset best score, reset best time, difficulty options
+- **Settings**: Reset best score, reset best time, theme toggle, difficulty options
+
+### Theme
+
+You can switch between **Dark Mode** and **Light Mode** in Settings:
+
+- **Dark Mode** (default): Black background
+- **Light Mode**: Light gray background
+
+All UI text automatically adjusts for readability. Your theme preference is saved to `save_data.json`.
 
 ## Requirements
 
